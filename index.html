@@ -1,257 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UBUNTU-STUDY | Zero-Server Language & Philosophy Lab</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --border: #2a2f3d;
-      --text: #e6e8ee;
-      --muted: #9aa1b2;
-      --accent: #64d2ff;
-      --accent2: #a78bfa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 18px;
-      max-width: 880px;
-      margin: 0 auto;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-    }
-    h1 { font-size: 1.3rem; letter-spacing: 0.04em; color: var(--accent); }
-    .subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    select, input, textarea {
-      background: #101319;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 12px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      width: 100%;
-    }
-    textarea { min-height: 130px; resize: vertical; font-family: inherit; }
-    button {
-      background: var(--accent);
-      color: #090b0f;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.92rem;
-      flex: 1;
-      min-width: 140px;
-    }
-    button.secondary { background: var(--accent2); color: #fff; }
-    button.outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #232836;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-    #outputBox {
-      width: 100%;
-      min-height: 160px;
-      background: #101319;
-      color: #e6e8ee;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-    .note-item {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-    }
-    .note-date { color: var(--muted); font-size: 0.76rem; }
-    footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBUNTU-STUDY | Ho Kang</title>
+<style>
+body{font-family:sans-serif;background:#0f1115;color:#e6e8ee;padding:16px;max-width:800px;margin:0 auto;line-height:1.6}
+.card{background:#181b22;border:1px solid #2a2f3d;border-radius:10px;padding:16px;margin-bottom:16px}
+h1{color:#64d2ff;font-size:1.3rem;margin:0 0 6px}
+.sub{color:#9aa1b2;font-size:0.85rem;margin-bottom:16px}
+select,input,textarea{width:100%;background:#101319;color:#e6e8ee;border:1px solid #2a2f3d;padding:10px;border-radius:6px;margin-bottom:10px;box-sizing:border-box;font-size:0.95rem}
+button{width:100%;background:#a78bfa;color:#fff;border:none;padding:12px;border-radius:6px;font-weight:bold;font-size:1rem;cursor:pointer;margin-bottom:8px}
+button.blue{background:#64d2ff;color:#000}
+button.gray{background:#2a2f3d;color:#ccc}
+.note{border-top:1px solid #2a2f3d;padding-top:8px;margin-top:8px;font-size:0.88rem}
+footer{text-align:center;color:#9aa1b2;font-size:0.8rem;margin-top:20px}
+</style>
 </head>
 <body>
-
-<header>
-  <h1>UBUNTU-STUDY // LOGOS LAB</h1>
-  <div class="subtitle">Zero-Server Language, Philosophy & Academic Immersion Studio</div>
-</header>
-
+<h1>UBUNTU-STUDY // LOGOS LAB</h1>
+<div class="sub">Zero-Server Language & Philosophy Immersion Studio</div>
 <div class="card">
-  <div class="badge">STEP 1 · STUDY MODE & LANGUAGE</div>
-  <div class="row">
-    <select id="modeSelect">
-      <option value="v2">[Version 2] 2,000-Char Random Academic/Philosophy Text + Brain-Imprint Guide</option>
-      <option value="v1">[Version 1] Daily Sentence + Accent/Pronunciation + Etymology + Rest Drill</option>
-    </select>
-  </div>
-  <div class="row">
-    <select id="targetLangSelect">
-      <option value="German (독일어)">Target Language: German (독일어)</option>
-      <option value="English (영어)">Target Language: English (영어)</option>
-      <option value="French (프랑스어)">Target Language: French (프랑스어)</option>
-      <option value="Spanish (스페인어)">Target Language: Spanish (스페인어)</option>
-    </select>
-    <select id="nativeLangSelect">
-      <option value="한국어 (Korean)">Explanation & Pronunciation: 한국어 (Korean)</option>
-      <option value="English">Explanation & Pronunciation: English (Global / Africa)</option>
-      <option value="Français">Explanation & Pronunciation: Français (Afrique)</option>
-      <option value="Kiswahili">Explanation & Pronunciation: Kiswahili (East Africa)</option>
-    </select>
-  </div>
-  <div class="row" id="dailyInputRow" style="display:none;">
-    <input type="text" id="dailySentence" placeholder="[Version 1] Enter a sentence from your daily life..." />
-  </div>
-  <div class="row">
-    <button type="button" id="btnCopy" class="secondary">Generate & Copy Prompt</button>
-  </div>
+<select id="mode" onchange="document.getElementById('daily').style.display=this.value==='v1'?'block':'none'">
+<option value="v2">[Version 2] 2,000-Char Random Academic/Philosophy Text + Brain-Imprint</option>
+<option value="v1">[Version 1] Daily Sentence + Accent/Pronunciation + Etymology + Rest</option>
+</select>
+<select id="tLang">
+<option value="German (독일어)">Target: German (독일어)</option>
+<option value="English (영어)">Target: English (영어)</option>
+<option value="French (프랑스어)">Target: French (프랑스어)</option>
+<option value="Spanish (스페인어)">Target: Spanish (스페인어)</option>
+</select>
+<select id="nLang">
+<option value="한국어 (Korean)">Explanation: 한국어 (Korean)</option>
+<option value="English">Explanation: English (Global / Africa)</option>
+<option value="Français">Explanation: Français (Afrique)</option>
+<option value="Kiswahili">Explanation: Kiswahili (East Africa)</option>
+</select>
+<input type="text" id="daily" style="display:none" placeholder="Enter a sentence from your daily life...">
+<button type="button" id="copyBtn" onclick="genCopy()">Generate & Copy Prompt</button>
 </div>
-
 <div class="card">
-  <div class="badge">STEP 2 · GENERATED PROMPT (AUTO-COPIED)</div>
-  <textarea id="outputBox" readonly>Click the purple button above to generate and copy your custom study prompt!</textarea>
+<textarea id="out" rows="7" readonly>Click the purple button above to generate and copy your study prompt!</textarea>
 </div>
-
 <div class="card">
-  <div class="badge">STEP 3 · TRANSCRIPTION & REFLECTION NOTEBOOK (OFFLINE SAVED)</div>
-  <textarea id="studyNote" placeholder="Transcribe the target language text here, or write down your key takeaways and reflections..."></textarea>
-  <div class="row" style="margin-top:10px;">
-    <button type="button" id="btnSave">Save Note</button>
-    <button type="button" id="btnClear" class="outline">Clear All</button>
-  </div>
-  <div id="savedNotes"></div>
+<textarea id="noteInput" rows="4" placeholder="Transcribe the text or write your reflections here..."></textarea>
+<button type="button" class="blue" id="saveBtn" onclick="saveNote()">Save Note (Offline)</button>
+<button type="button" class="gray" onclick="clearNote()">Clear Notes</button>
+<div id="list"></div>
 </div>
-
-<footer>
-  Created with solidarity for Africa & global learners by <strong>Ho Kang (姜灝, b. 2005)</strong> · From Tongyeong, South Korea.<br/>
-  "I believe immense strength lies hidden behind every struggle."
-</footer>
-
+<footer>Created with solidarity for Africa & global learners by <b>Ho Kang (姜灝, b. 2005)</b> · From Tongyeong, South Korea.</footer>
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    var modeSelect = document.getElementById("modeSelect");
-    var dailyInputRow = document.getElementById("dailyInputRow");
-    var outputBox = document.getElementById("outputBox");
-    var btnCopy = document.getElementById("btnCopy");
-    var btnSave = document.getElementById("btnSave");
-    var btnClear = document.getElementById("btnClear");
-
-    modeSelect.addEventListener("change", function() {
-      dailyInputRow.style.display = (modeSelect.value === "v1") ? "flex" : "none";
-    });
-
-    function getPromptText() {
-      var mode = modeSelect.value;
-      var targetLang = document.getElementById("targetLangSelect").value;
-      var nativeLang = document.getElementById("nativeLangSelect").value;
-      var daily = document.getElementById("dailySentence").value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
-
-      if (mode === "v2") {
-        return "[ Version 2 Immersion Study ]\n" +
-          "- Target Language: " + targetLang + "\n" +
-          "- Explanation & Phonetic Pronunciation: " + nativeLang + "\n" +
-          "1. Opening Quote: Pick a random philosophical quote from anywhere in the world (ancient or modern), translate it into " + targetLang + ", and provide clear phonetic pronunciation in " + nativeLang + " script.\n" +
-          "2. Main Text (~2,000 characters): Provide an authentic, non-fictional text in " + targetLang + " from a completely random field (international finance, philosophy, essay, physics, chemistry, biology, earth science, anthropology, sociology, psychology, biography of a famous actor, or recent academic paper). State the exact real-world source.\n" +
-          "3. Core Analysis: State the source clearly, summarize key points in " + nativeLang + ", and include phonetic pronunciation in " + nativeLang + " for key terms.\n" +
-          "4. Vocabulary Guide (A1-C2): Select 6 valuable words from the text, showing CEFR level, word, phonetic pronunciation in " + nativeLang + ", and why it is recommended.\n" +
-          "5. Brain-Imprint Summary: Provide a complete, structured summary in " + nativeLang + " that the learner can transcribe to lock the concepts into memory.";
-      } else {
-        return "[ Version 1 Textbook & Rest Drill ]\n" +
-          "- Target Language: " + targetLang + "\n" +
-          "- Explanation & Phonetic Pronunciation: " + nativeLang + "\n" +
-          "- Daily Sentence: \"" + daily + "\"\n" +
-          "1. Accent/Stress Guide (bold stressed syllables) | Phonetic Pronunciation in " + nativeLang + " | Translated Sentence in " + targetLang + " | Grammar & Structure Analysis\n" +
-          "2. Word History & Etymology: Pick 1 key word, show phonetic pronunciation in " + nativeLang + ", its historical background, origin, deeper meaning, and related expressions.\n" +
-          "3. Quote of the Day: Pick a philosophical quote, ordered strictly as [1st: Stress/Accent Guide -> 2nd: Phonetic Pronunciation in " + nativeLang + " -> 3rd: Sentence in " + targetLang + " & meaning].\n" +
-          "4. Current Issue: 1 recent news sentence in " + targetLang + " and its translation in " + nativeLang + " only.\n" +
-          "5. Fill-in-the-Blank \"( )\" Puzzle & Restful Transcription: Create 1 sentence with \"( )\", explain why that specific word fits grammatically/contextually, and provide the full answer with a short calming note encouraging the learner to transcribe it for insight and rest.\n" +
-          "6. 5 Random Words (A1 to C2): Level, word, phonetic pronunciation in " + nativeLang + ", and meaning.";
-      }
-    }
-
-    btnCopy.addEventListener("click", function() {
-      var text = getPromptText();
-      outputBox.value = text;
-      outputBox.focus();
-      outputBox.select();
-      try {
-        document.execCommand("copy");
-        btnCopy.textContent = "Copied! (복사 완료!)";
-        setTimeout(function() { btnCopy.textContent = "Generate & Copy Prompt"; }, 2000);
-      } catch (err) {
-        alert("Generated below! Long-press the box to copy.");
-      }
-    });
-
-    function renderNotes() {
-      var container = document.getElementById("savedNotes");
-      var notes = JSON.parse(localStorage.getItem("ubuntu_notes") || "[]");
-      var html = "";
-      for (var i = 0; i < notes.length; i++) {
-        var safeText = notes[i].content.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-        html += "<div class=\"note-item\"><div class=\"note-date\">" + notes[i].date + "</div><div>" + safeText + "</div></div>";
-      }
-container.innerHTML = html;
+function genCopy(){
+var m=document.getElementById('mode').value;
+var t=document.getElementById('tLang').value;
+var n=document.getElementById('nLang').value;
+var d=document.getElementById('daily').value||'Tonight I calmly organize my thoughts.';
+var p=m==='v2'
+?'[Version 2 Immersion Study]\nTarget: '+t+' | Explanation & Phonetic Pronunciation: '+n+'\n1. Random world philosophical quote translated into '+t+' with phonetic pronunciation in '+n+'.\n2. ~2,000-char authentic non-fiction text in '+t+' from a random field (finance, philosophy, physics, biology, psychology, actor biography, recent paper) with exact source.\n3. Core summary in '+n+' with phonetic pronunciation for key terms.\n4. 6 A1-C2 words (level, word, phonetic pronunciation in '+n+', reason).\n5. Structured brain-imprint summary in '+n+' to transcribe.'
+:'[Version 1 Textbook & Rest Drill]\nTarget: '+t+' | Explanation & Phonetic Pronunciation: '+n+'\nDaily sentence: "'+d+'"\n1. Stress/Accent guide (bold) | Phonetic pronunciation in '+n+' | Translation in '+t+' | Grammar analysis.\n2. 1 key word etymology, history, deeper meaning + phonetic pronunciation in '+n+'.\n3. Philosophical quote ordered strictly: [1st: Stress guide -> 2nd: Phonetic pronunciation in '+n+' -> 3rd: Quote in '+t+' & meaning].\n4. 1 recent news sentence in '+t+' and translation in '+n+' only.\n5. Fill-in-the-blank "( )" puzzle + reason + full answer with restful transcription guide.\n6. 5 random words (A1-C2) with phonetic pronunciation in '+n+' and meaning.';
+var box=document.getElementById('out');
+box.value=p;
+box.select();
+document.execCommand('copy');
+var b=document.getElementById('copyBtn');
+b.textContent='Copied! (복사 완료!)';
+setTimeout(function(){b.textContent='Generate & Copy Prompt';},2000);
 }
-
-btnSave.addEventListener("click", function() {
-var noteInput = document.getElementById("studyNote");
-var text = noteInput.value.trim();
-if (!text) {
-alert("Please write something first!");
-return;
+function saveNote(){
+var v=document.getElementById('noteInput').value.trim();
+if(!v)return;
+var arr=JSON.parse(localStorage.getItem('u_notes')||'[]');
+arr.unshift({d:new Date().toLocaleString(),c:v});
+localStorage.setItem('u_notes',JSON.stringify(arr));
+document.getElementById('noteInput').value='';
+showNotes();
+var b=document.getElementById('saveBtn');
+b.textContent='Saved! (저장 완료!)';
+setTimeout(function(){b.textContent='Save Note (Offline)';},2000);
 }
-var notes = JSON.parse(localStorage.getItem("ubuntu_notes") || "[]");
-notes.unshift({ date: new Date().toLocaleString(), content: text });
-localStorage.setItem("ubuntu_notes", JSON.stringify(notes));
-noteInput.value = "";
-renderNotes();
-btnSave.textContent = "Saved! (저장 완료!)";
-setTimeout(function() { btnSave.textContent = "Save Note"; }, 2000);
-});
-
-btnClear.addEventListener("click", function() {
-if (confirm("Delete all saved notes?")) {
-localStorage.removeItem("ubuntu_notes");
-renderNotes();
+function showNotes(){
+var arr=JSON.parse(localStorage.getItem('u_notes')||'[]');
+var h='';
+for(var i=0;i<arr.length;i++){
+h+='<div class="note"><small>'+arr[i].d+'</small><br>'+arr[i].c.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>';
 }
-});
-
-renderNotes();
-});
-
+document.getElementById('list').innerHTML=h;
+}
+function clearNote(){
+if(confirm('Delete all notes?')){localStorage.removeItem('u_notes');showNotes();}
+}
+showNotes();
+</script>
+</body>
+</html>
