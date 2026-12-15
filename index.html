@@ -79,12 +79,13 @@
     }
     #output {
       white-space: pre-wrap;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       background: #101319;
       padding: 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       min-height: 140px;
+      user-select: all;
     }
     .note-item {
       border-top: 1px solid var(--border);
@@ -113,7 +114,7 @@
 <div class="card">
   <div class="badge">STEP 1 · STUDY MODE & LANGUAGE</div>
   <div class="row">
-    <select id="modeSelect">
+    <select id="modeSelect" onchange="toggleDailyInput()">
       <option value="v2">[Version 2] 2,000-Char Random Academic/Philosophy Text + Brain-Imprint Guide</option>
       <option value="v1">[Version 1] Daily Sentence + Accent/Pronunciation + Etymology + Rest Drill</option>
     </select>
@@ -136,8 +137,8 @@
     <input type="text" id="dailySentence" placeholder="[Version 1] Enter a sentence from your daily life..." />
   </div>
   <div class="row">
-    <button onclick="copyPrompt()" class="secondary">Copy Prompt (1-Click)</button>
-    <button onclick="previewPrompt()" class="outline">Preview Prompt Below</button>
+    <button type="button" onclick="copyPrompt()" class="secondary">Copy Prompt (1-Click)</button>
+    <button type="button" onclick="previewPrompt()" class="outline">Preview Prompt Below</button>
   </div>
 </div>
 
@@ -150,8 +151,8 @@
   <div class="badge">STEP 3 · TRANSCRIPTION & REFLECTION NOTEBOOK (OFFLINE SAVED)</div>
   <textarea id="studyNote" placeholder="Transcribe the target language text here, or write down your key takeaways and reflections..."></textarea>
   <div class="row" style="margin-top:10px;">
-    <button onclick="saveNote()">Save Note</button>
-    <button onclick="clearNotes()" class="outline">Clear All</button>
+    <button type="button" onclick="saveNote()">Save Note</button>
+    <button type="button" onclick="clearNotes()" class="outline">Clear All</button>
   </div>
   <div id="savedNotes"></div>
 </div>
@@ -162,22 +163,16 @@
 </footer>
 
 <script>
-  const modeSelect = document.getElementById('modeSelect');
-  const dailyInputRow = document.getElementById('dailyInputRow');
-
-  modeSelect.addEventListener('change', function() {
-    dailyInputRow.style.display = modeSelect.value === 'v1' ? 'flex' : 'none';
-  });
-
-  window.onload = function() {
-    renderNotes();
-  };
+  function toggleDailyInput() {
+    var mode = document.getElementById('modeSelect').value;
+    document.getElementById('dailyInputRow').style.display = (mode === 'v1') ? 'flex' : 'none';
+  }
 
   function buildPrompt() {
-    const mode = modeSelect.value;
-    const targetLang = document.getElementById('targetLangSelect').value;
-    const nativeLang = document.getElementById('nativeLangSelect').value;
-    const daily = document.getElementById('dailySentence').value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
+    var mode = document.getElementById('modeSelect').value;
+    var targetLang = document.getElementById('targetLangSelect').value;
+    var nativeLang = document.getElementById('nativeLangSelect').value;
+    var daily = document.getElementById('dailySentence').value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
 
     if (mode === 'v2') {
       return "[ Version 2 Immersion Study ]\n" +
@@ -207,34 +202,36 @@
   }
 
   function copyPrompt() {
-    const promptText = buildPrompt();
-    document.getElementById('output').textContent = promptText;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(promptText).then(function() {
-        alert('Prompt copied! Paste it into Gemini, ChatGPT, or any free AI.');
-      });
-    } else {
-      alert('Prompt generated below. Select and copy the text!');
-    }
+    var text = buildPrompt();
+    document.getElementById('output').textContent = text;
+    var temp = document.createElement('textarea');
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    alert('Prompt copied! (프롬프트가 복사되었습니다)');
   }
 
   function saveNote() {
-    const text = document.getElementById('studyNote').value.trim();
+    var text = document.getElementById('studyNote').value.trim();
     if (!text) return;
-    const notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
+    var notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
     notes.unshift({ date: new Date().toLocaleString(), content: text });
     localStorage.setItem('ubuntu_notes', JSON.stringify(notes));
     document.getElementById('studyNote').value = '';
     renderNotes();
+    alert('Note saved!');
   }
 
   function renderNotes() {
-    const container = document.getElementById('savedNotes');
-    const notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
+    var container = document.getElementById('savedNotes');
+    var notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
     var html = '';
 for (var i = 0; i < notes.length; i++) {
-html += '' + notes[i].date + '' + notes[i].content.split('\n').join('
-') + '';
+var safeText = notes[i].content.replace(/</g, '<').replace(/>/g, '>').replace(/\n/g, '
+');
+html += '' + notes[i].date + '' + safeText + '';
 }
 container.innerHTML = html;
 }
@@ -245,3 +242,6 @@ localStorage.removeItem('ubuntu_notes');
 renderNotes();
 }
 }
+
+renderNotes();
+
