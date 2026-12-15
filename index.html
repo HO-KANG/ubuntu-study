@@ -77,15 +77,16 @@
       margin-bottom: 10px;
       font-weight: 600;
     }
-    #output {
-      white-space: pre-wrap;
-      font-size: 0.92rem;
+    #outputBox {
+      width: 100%;
+      min-height: 160px;
       background: #101319;
-      padding: 14px;
-      border-radius: 8px;
+      color: #e6e8ee;
       border: 1px solid var(--border);
-      min-height: 140px;
-      user-select: all;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
     .note-item {
       border-top: 1px solid var(--border);
@@ -114,7 +115,7 @@
 <div class="card">
   <div class="badge">STEP 1 · STUDY MODE & LANGUAGE</div>
   <div class="row">
-    <select id="modeSelect" onchange="toggleDailyInput()">
+    <select id="modeSelect">
       <option value="v2">[Version 2] 2,000-Char Random Academic/Philosophy Text + Brain-Imprint Guide</option>
       <option value="v1">[Version 1] Daily Sentence + Accent/Pronunciation + Etymology + Rest Drill</option>
     </select>
@@ -137,22 +138,21 @@
     <input type="text" id="dailySentence" placeholder="[Version 1] Enter a sentence from your daily life..." />
   </div>
   <div class="row">
-    <button type="button" onclick="copyPrompt()" class="secondary">Copy Prompt (1-Click)</button>
-    <button type="button" onclick="previewPrompt()" class="outline">Preview Prompt Below</button>
+    <button type="button" id="btnCopy" class="secondary">Generate & Copy Prompt</button>
   </div>
 </div>
 
 <div class="card">
-  <div class="badge">STEP 2 · GENERATED PROMPT PREVIEW</div>
-  <div id="output">Select your study mode and languages above, then click "Copy Prompt (1-Click)" and paste it into any free AI app (Gemini, ChatGPT, Claude, etc.).</div>
+  <div class="badge">STEP 2 · GENERATED PROMPT (AUTO-COPIED)</div>
+  <textarea id="outputBox" readonly>Click the purple button above to generate and copy your custom study prompt!</textarea>
 </div>
 
 <div class="card">
   <div class="badge">STEP 3 · TRANSCRIPTION & REFLECTION NOTEBOOK (OFFLINE SAVED)</div>
   <textarea id="studyNote" placeholder="Transcribe the target language text here, or write down your key takeaways and reflections..."></textarea>
   <div class="row" style="margin-top:10px;">
-    <button type="button" onclick="saveNote()">Save Note</button>
-    <button type="button" onclick="clearNotes()" class="outline">Clear All</button>
+    <button type="button" id="btnSave">Save Note</button>
+    <button type="button" id="btnClear" class="outline">Clear All</button>
   </div>
   <div id="savedNotes"></div>
 </div>
@@ -163,85 +163,95 @@
 </footer>
 
 <script>
-  function toggleDailyInput() {
-    var mode = document.getElementById('modeSelect').value;
-    document.getElementById('dailyInputRow').style.display = (mode === 'v1') ? 'flex' : 'none';
-  }
+  document.addEventListener("DOMContentLoaded", function() {
+    var modeSelect = document.getElementById("modeSelect");
+    var dailyInputRow = document.getElementById("dailyInputRow");
+    var outputBox = document.getElementById("outputBox");
+    var btnCopy = document.getElementById("btnCopy");
+    var btnSave = document.getElementById("btnSave");
+    var btnClear = document.getElementById("btnClear");
 
-  function buildPrompt() {
-    var mode = document.getElementById('modeSelect').value;
-    var targetLang = document.getElementById('targetLangSelect').value;
-    var nativeLang = document.getElementById('nativeLangSelect').value;
-    var daily = document.getElementById('dailySentence').value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
+    modeSelect.addEventListener("change", function() {
+      dailyInputRow.style.display = (modeSelect.value === "v1") ? "flex" : "none";
+    });
 
-    if (mode === 'v2') {
-      return "[ Version 2 Immersion Study ]\n" +
-        "- Target Language to Learn: " + targetLang + "\n" +
-        "- Explanation & Phonetic Pronunciation Language: " + nativeLang + "\n" +
-        "1. Opening Quote: Pick a random philosophical quote from anywhere in the world (ancient or modern), translate it into " + targetLang + ", and provide clear phonetic pronunciation in " + nativeLang + " script.\n" +
-        "2. Main Text (~2,000 characters): Provide an authentic, non-fictional text in " + targetLang + " from a completely random field (international finance, philosophy, essay, physics, chemistry, biology, earth science, anthropology, sociology, psychology, biography of a famous actor, or recent academic paper). You MUST state the exact real-world source.\n" +
-        "3. Core Analysis: State the source clearly, summarize the key points in " + nativeLang + ", and include phonetic pronunciation in " + nativeLang + " for the key terms.\n" +
-        "4. Vocabulary Guide (A1-C2): Select 6 valuable words from the text, showing CEFR level, word, phonetic pronunciation in " + nativeLang + ", and why it is recommended.\n" +
-        "5. Brain-Imprint Summary: Provide a complete, structured summary in " + nativeLang + " that the learner can transcribe to lock the concepts into memory.";
-    } else {
-      return "[ Version 1 Textbook & Rest Drill ]\n" +
-        "- Target Language to Learn: " + targetLang + "\n" +
-        "- Explanation & Phonetic Pronunciation Language: " + nativeLang + "\n" +
-        "- Daily Sentence: \"" + daily + "\"\n" +
-        "1. Accent/Stress Guide (bold stressed syllables) | Phonetic Pronunciation in " + nativeLang + " | Translated Sentence in " + targetLang + " | Grammar & Structure Analysis\n" +
-        "2. Word History & Etymology: Pick 1 key word, show phonetic pronunciation in " + nativeLang + ", its historical background, origin, deeper meaning, and related expressions.\n" +
-        "3. Quote of the Day: Pick a philosophical quote, ordered strictly as [1st: Stress/Accent Guide -> 2nd: Phonetic Pronunciation in " + nativeLang + " -> 3rd: Sentence in " + targetLang + " & meaning].\n" +
-        "4. Current Issue: 1 recent news sentence in " + targetLang + " and its translation in " + nativeLang + " only.\n" +
-        "5. Fill-in-the-Blank \"( )\" Puzzle & Restful Transcription: Create 1 sentence with \"( )\", explain why that specific word fits grammatically/contextually, and provide the full answer with a short calming note encouraging the learner to transcribe it for insight and rest.\n" +
-        "6. 5 Random Words (A1 to C2): Level, word, phonetic pronunciation in " + nativeLang + ", and meaning.";
+    function getPromptText() {
+      var mode = modeSelect.value;
+      var targetLang = document.getElementById("targetLangSelect").value;
+      var nativeLang = document.getElementById("nativeLangSelect").value;
+      var daily = document.getElementById("dailySentence").value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
+
+      if (mode === "v2") {
+        return "[ Version 2 Immersion Study ]\n" +
+          "- Target Language: " + targetLang + "\n" +
+          "- Explanation & Phonetic Pronunciation: " + nativeLang + "\n" +
+          "1. Opening Quote: Pick a random philosophical quote from anywhere in the world (ancient or modern), translate it into " + targetLang + ", and provide clear phonetic pronunciation in " + nativeLang + " script.\n" +
+          "2. Main Text (~2,000 characters): Provide an authentic, non-fictional text in " + targetLang + " from a completely random field (international finance, philosophy, essay, physics, chemistry, biology, earth science, anthropology, sociology, psychology, biography of a famous actor, or recent academic paper). State the exact real-world source.\n" +
+          "3. Core Analysis: State the source clearly, summarize key points in " + nativeLang + ", and include phonetic pronunciation in " + nativeLang + " for key terms.\n" +
+          "4. Vocabulary Guide (A1-C2): Select 6 valuable words from the text, showing CEFR level, word, phonetic pronunciation in " + nativeLang + ", and why it is recommended.\n" +
+          "5. Brain-Imprint Summary: Provide a complete, structured summary in " + nativeLang + " that the learner can transcribe to lock the concepts into memory.";
+      } else {
+        return "[ Version 1 Textbook & Rest Drill ]\n" +
+          "- Target Language: " + targetLang + "\n" +
+          "- Explanation & Phonetic Pronunciation: " + nativeLang + "\n" +
+          "- Daily Sentence: \"" + daily + "\"\n" +
+          "1. Accent/Stress Guide (bold stressed syllables) | Phonetic Pronunciation in " + nativeLang + " | Translated Sentence in " + targetLang + " | Grammar & Structure Analysis\n" +
+          "2. Word History & Etymology: Pick 1 key word, show phonetic pronunciation in " + nativeLang + ", its historical background, origin, deeper meaning, and related expressions.\n" +
+          "3. Quote of the Day: Pick a philosophical quote, ordered strictly as [1st: Stress/Accent Guide -> 2nd: Phonetic Pronunciation in " + nativeLang + " -> 3rd: Sentence in " + targetLang + " & meaning].\n" +
+          "4. Current Issue: 1 recent news sentence in " + targetLang + " and its translation in " + nativeLang + " only.\n" +
+          "5. Fill-in-the-Blank \"( )\" Puzzle & Restful Transcription: Create 1 sentence with \"( )\", explain why that specific word fits grammatically/contextually, and provide the full answer with a short calming note encouraging the learner to transcribe it for insight and rest.\n" +
+          "6. 5 Random Words (A1 to C2): Level, word, phonetic pronunciation in " + nativeLang + ", and meaning.";
+      }
     }
-  }
 
-  function previewPrompt() {
-    document.getElementById('output').textContent = buildPrompt();
-  }
+    btnCopy.addEventListener("click", function() {
+      var text = getPromptText();
+      outputBox.value = text;
+      outputBox.focus();
+      outputBox.select();
+      try {
+        document.execCommand("copy");
+        btnCopy.textContent = "Copied! (복사 완료!)";
+        setTimeout(function() { btnCopy.textContent = "Generate & Copy Prompt"; }, 2000);
+      } catch (err) {
+        alert("Generated below! Long-press the box to copy.");
+      }
+    });
 
-  function copyPrompt() {
-    var text = buildPrompt();
-    document.getElementById('output').textContent = text;
-    var temp = document.createElement('textarea');
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand('copy');
-    document.body.removeChild(temp);
-    alert('Prompt copied! (프롬프트가 복사되었습니다)');
-  }
-
-  function saveNote() {
-    var text = document.getElementById('studyNote').value.trim();
-    if (!text) return;
-    var notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
-    notes.unshift({ date: new Date().toLocaleString(), content: text });
-    localStorage.setItem('ubuntu_notes', JSON.stringify(notes));
-    document.getElementById('studyNote').value = '';
-    renderNotes();
-    alert('Note saved!');
-  }
-
-  function renderNotes() {
-    var container = document.getElementById('savedNotes');
-    var notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
-    var html = '';
-for (var i = 0; i < notes.length; i++) {
-var safeText = notes[i].content.replace(/</g, '<').replace(/>/g, '>').replace(/\n/g, '
-');
-html += '' + notes[i].date + '' + safeText + '';
-}
+    function renderNotes() {
+      var container = document.getElementById("savedNotes");
+      var notes = JSON.parse(localStorage.getItem("ubuntu_notes") || "[]");
+      var html = "";
+      for (var i = 0; i < notes.length; i++) {
+        var safeText = notes[i].content.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+        html += "<div class=\"note-item\"><div class=\"note-date\">" + notes[i].date + "</div><div>" + safeText + "</div></div>";
+      }
 container.innerHTML = html;
 }
 
-function clearNotes() {
-if (confirm('Delete all saved notes?')) {
-localStorage.removeItem('ubuntu_notes');
+btnSave.addEventListener("click", function() {
+var noteInput = document.getElementById("studyNote");
+var text = noteInput.value.trim();
+if (!text) {
+alert("Please write something first!");
+return;
+}
+var notes = JSON.parse(localStorage.getItem("ubuntu_notes") || "[]");
+notes.unshift({ date: new Date().toLocaleString(), content: text });
+localStorage.setItem("ubuntu_notes", JSON.stringify(notes));
+noteInput.value = "";
+renderNotes();
+btnSave.textContent = "Saved! (저장 완료!)";
+setTimeout(function() { btnSave.textContent = "Save Note"; }, 2000);
+});
+
+btnClear.addEventListener("click", function() {
+if (confirm("Delete all saved notes?")) {
+localStorage.removeItem("ubuntu_notes");
 renderNotes();
 }
-}
+});
 
 renderNotes();
+});
 
