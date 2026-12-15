@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UBUNTU-STUDY | Zero-Server Language & Philosophy Lab</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3d;
+      --text: #e6e8ee;
+      --muted: #9aa1b2;
+      --accent: #64d2ff;
+      --accent2: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 18px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.3rem; letter-spacing: 0.04em; color: var(--accent); }
+    .subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    select, input, textarea {
+      background: #101319;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    textarea { min-height: 130px; resize: vertical; font-family: inherit; }
+    button {
+      background: var(--accent);
+      color: #090b0f;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 140px;
+    }
+    button.secondary { background: var(--accent2); color: #fff; }
+    button.outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #232836;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    #output {
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+      background: #101319;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      min-height: 140px;
+    }
+    .note-item {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .note-date { color: var(--muted); font-size: 0.76rem; }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>UBUNTU-STUDY // LOGOS LAB</h1>
+  <div class="subtitle">Zero-Server Language, Philosophy & Academic Immersion Studio</div>
+</header>
+
+<div class="card">
+  <div class="badge">STEP 1 · STUDY MODE & LANGUAGE</div>
+  <div class="row">
+    <select id="modeSelect">
+      <option value="v2">[Version 2] 2,000-Char Random Academic/Philosophy Text + Brain-Imprint Guide</option>
+      <option value="v1">[Version 1] Daily Sentence + Accent/Pronunciation + Etymology + Rest Drill</option>
+    </select>
+  </div>
+  <div class="row">
+    <select id="targetLangSelect">
+      <option value="German (독일어)">Target Language: German (독일어)</option>
+      <option value="English (영어)">Target Language: English (영어)</option>
+      <option value="French (프랑스어)">Target Language: French (프랑스어)</option>
+      <option value="Spanish (스페인어)">Target Language: Spanish (스페인어)</option>
+    </select>
+    <select id="nativeLangSelect">
+      <option value="한국어 (Korean)">Explanation & Pronunciation: 한국어 (Korean)</option>
+      <option value="English">Explanation & Pronunciation: English (Global / Africa)</option>
+      <option value="Français">Explanation & Pronunciation: Français (Afrique)</option>
+      <option value="Kiswahili">Explanation & Pronunciation: Kiswahili (East Africa)</option>
+    </select>
+  </div>
+  <div class="row" id="dailyInputRow" style="display:none;">
+    <input type="text" id="dailySentence" placeholder="[Version 1] Enter a sentence from your daily life..." />
+  </div>
+  <div class="row">
+    <button onclick="copyPrompt()" class="secondary">Copy Prompt (1-Click)</button>
+    <button onclick="previewPrompt()" class="outline">Preview Prompt Below</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge">STEP 2 · GENERATED PROMPT PREVIEW</div>
+  <div id="output">Select your study mode and languages above, then click "Copy Prompt (1-Click)" and paste it into any free AI app (Gemini, ChatGPT, Claude, etc.).</div>
+</div>
+
+<div class="card">
+  <div class="badge">STEP 3 · TRANSCRIPTION & REFLECTION NOTEBOOK (OFFLINE SAVED)</div>
+  <textarea id="studyNote" placeholder="Transcribe the target language text here, or write down your key takeaways and reflections..."></textarea>
+  <div class="row" style="margin-top:10px;">
+    <button onclick="saveNote()">Save Note</button>
+    <button onclick="clearNotes()" class="outline">Clear All</button>
+  </div>
+  <div id="savedNotes"></div>
+</div>
+
+<footer>
+  Created with solidarity for Africa & global learners by <strong>Ho Kang (姜灝, b. 2005)</strong> · From Tongyeong, South Korea.<br/>
+  "I believe immense strength lies hidden behind every struggle."
+</footer>
+
+<script>
+  const modeSelect = document.getElementById('modeSelect');
+  const dailyInputRow = document.getElementById('dailyInputRow');
+
+  modeSelect.addEventListener('change', function() {
+    dailyInputRow.style.display = modeSelect.value === 'v1' ? 'flex' : 'none';
+  });
+
+  window.onload = function() {
+    renderNotes();
+  };
+
+  function buildPrompt() {
+    const mode = modeSelect.value;
+    const targetLang = document.getElementById('targetLangSelect').value;
+    const nativeLang = document.getElementById('nativeLangSelect').value;
+    const daily = document.getElementById('dailySentence').value || "Tonight I calmly organize my thoughts and prepare for tomorrow.";
+
+    if (mode === 'v2') {
+      return "[ Version 2 Immersion Study ]\n" +
+        "- Target Language to Learn: " + targetLang + "\n" +
+        "- Explanation & Phonetic Pronunciation Language: " + nativeLang + "\n" +
+        "1. Opening Quote: Pick a random philosophical quote from anywhere in the world (ancient or modern), translate it into " + targetLang + ", and provide clear phonetic pronunciation in " + nativeLang + " script.\n" +
+        "2. Main Text (~2,000 characters): Provide an authentic, non-fictional text in " + targetLang + " from a completely random field (international finance, philosophy, essay, physics, chemistry, biology, earth science, anthropology, sociology, psychology, biography of a famous actor, or recent academic paper). You MUST state the exact real-world source.\n" +
+        "3. Core Analysis: State the source clearly, summarize the key points in " + nativeLang + ", and include phonetic pronunciation in " + nativeLang + " for the key terms.\n" +
+        "4. Vocabulary Guide (A1-C2): Select 6 valuable words from the text, showing CEFR level, word, phonetic pronunciation in " + nativeLang + ", and why it is recommended.\n" +
+        "5. Brain-Imprint Summary: Provide a complete, structured summary in " + nativeLang + " that the learner can transcribe to lock the concepts into memory.";
+    } else {
+      return "[ Version 1 Textbook & Rest Drill ]\n" +
+        "- Target Language to Learn: " + targetLang + "\n" +
+        "- Explanation & Phonetic Pronunciation Language: " + nativeLang + "\n" +
+        "- Daily Sentence: \"" + daily + "\"\n" +
+        "1. Accent/Stress Guide (bold stressed syllables) | Phonetic Pronunciation in " + nativeLang + " | Translated Sentence in " + targetLang + " | Grammar & Structure Analysis\n" +
+        "2. Word History & Etymology: Pick 1 key word, show phonetic pronunciation in " + nativeLang + ", its historical background, origin, deeper meaning, and related expressions.\n" +
+        "3. Quote of the Day: Pick a philosophical quote, ordered strictly as [1st: Stress/Accent Guide -> 2nd: Phonetic Pronunciation in " + nativeLang + " -> 3rd: Sentence in " + targetLang + " & meaning].\n" +
+        "4. Current Issue: 1 recent news sentence in " + targetLang + " and its translation in " + nativeLang + " only.\n" +
+        "5. Fill-in-the-Blank \"( )\" Puzzle & Restful Transcription: Create 1 sentence with \"( )\", explain why that specific word fits grammatically/contextually, and provide the full answer with a short calming note encouraging the learner to transcribe it for insight and rest.\n" +
+        "6. 5 Random Words (A1 to C2): Level, word, phonetic pronunciation in " + nativeLang + ", and meaning.";
+    }
+  }
+
+  function previewPrompt() {
+    document.getElementById('output').textContent = buildPrompt();
+  }
+
+  function copyPrompt() {
+    const promptText = buildPrompt();
+    document.getElementById('output').textContent = promptText;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(promptText).then(function() {
+        alert('Prompt copied! Paste it into Gemini, ChatGPT, or any free AI.');
+      });
+    } else {
+      alert('Prompt generated below. Select and copy the text!');
+    }
+  }
+
+  function saveNote() {
+    const text = document.getElementById('studyNote').value.trim();
+    if (!text) return;
+    const notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
+    notes.unshift({ date: new Date().toLocaleString(), content: text });
+    localStorage.setItem('ubuntu_notes', JSON.stringify(notes));
+    document.getElementById('studyNote').value = '';
+    renderNotes();
+  }
+
+  function renderNotes() {
+    const container = document.getElementById('savedNotes');
+    const notes = JSON.parse(localStorage.getItem('ubuntu_notes') || '[]');
+    var html = '';
+for (var i = 0; i < notes.length; i++) {
+html += '' + notes[i].date + '' + notes[i].content.split('\n').join('
+') + '';
+}
+container.innerHTML = html;
+}
+
+function clearNotes() {
+if (confirm('Delete all saved notes?')) {
+localStorage.removeItem('ubuntu_notes');
+renderNotes();
+}
+}
